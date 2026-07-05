@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>cad-coworker</title>
+    <link rel="stylesheet" href="https://esm.sh/three-cad-viewer@4.3.8/css" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>cad-coworker</h1>
+      <label>
+        スクリプト:
+        <select id="script-select"></select>
+      </label>
+      <button id="save-params" class="export-btn" type="button">上書き保存</button>
+      <button id="export-stl" class="export-btn" type="button">STL保存</button>
+      <a id="download-link" class="download-link" hidden></a>
+      <span id="status" class="status">init...</span>
+    </header>
+
+    <main>
+      <aside id="controls"></aside>
+      <section id="viewer">
+        <div id="error-banner" class="error-banner" hidden></div>
+      </section>
+    </main>
+
+    <script type="module" src="/viewer.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

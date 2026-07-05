@@ -1,0 +1,198 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", sans-serif;
+  background: #1f1f22;
+  color: #e8e8ec;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  background: #2a2a30;
+  border-bottom: 1px solid #3a3a42;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+
+select {
+  background: #1f1f22;
+  color: #e8e8ec;
+  border: 1px solid #3a3a42;
+  padding: 4px 8px;
+  border-radius: 4px;
+  min-width: 200px;
+}
+
+.export-btn {
+  background: #2d6cdf;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.export-btn:hover:not(:disabled) {
+  background: #3d7cef;
+}
+
+.export-btn:disabled {
+  background: #444;
+  cursor: not-allowed;
+}
+
+.download-link {
+  color: #88e088;
+  font-size: 0.85rem;
+  text-decoration: underline;
+}
+
+.status {
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: #b8b8c0;
+}
+
+.status.error {
+  color: #ff7676;
+}
+
+.status.busy {
+  color: #ffd866;
+}
+
+.status.ok {
+  color: #88e088;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+}
+
+#controls {
+  width: 320px;
+  padding: 0.8rem;
+  overflow-y: auto;
+  background: #25252a;
+  border-right: 1px solid #3a3a42;
+}
+
+/* タブレット縦 / 狭いウィンドウ向け：上下 2 段にする */
+@media (max-width: 900px), (orientation: portrait) {
+  header {
+    flex-wrap: wrap;
+  }
+  .status {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+  main {
+    flex-direction: column;
+  }
+  #controls {
+    width: auto;
+    max-height: 38vh;
+    border-right: none;
+    border-bottom: 1px solid #3a3a42;
+  }
+  #viewer {
+    flex: 1;
+    min-height: 50vh;
+  }
+}
+
+#controls fieldset {
+  border: 1px solid #3a3a42;
+  border-radius: 6px;
+  margin: 0 0 0.8rem;
+  padding: 0.6rem 0.8rem;
+}
+
+#controls legend {
+  padding: 0 0.4rem;
+  font-size: 0.85rem;
+  color: #b8b8c0;
+}
+
+.param-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  margin: 0.4rem 0;
+}
+
+.param-row .label-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.param-row input[type="range"] {
+  width: 100%;
+}
+
+.param-row input[type="number"] {
+  width: 6rem;
+  background: #1f1f22;
+  color: #e8e8ec;
+  border: 1px solid #3a3a42;
+  border-radius: 4px;
+  padding: 2px 4px;
+}
+
+#viewer {
+  flex: 1;
+  position: relative;
+  background: #1f1f22;
+}
+
+#viewer .tcv_cad_inset {
+  left: 16px !important;
+  bottom: 48px !important;
+  width: 72px;
+  height: 72px;
+}
+
+@media (max-width: 900px), (orientation: portrait) {
+  #viewer .tcv_cad_inset {
+    left: 12px !important;
+    bottom: 44px !important;
+    width: 64px;
+    height: 64px;
+  }
+}
+
+.error-banner {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 100;
+  background: rgba(180, 30, 40, 0.92);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  border: 1px solid #ff7676;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  white-space: pre-wrap;
+  word-break: break-word;
+}

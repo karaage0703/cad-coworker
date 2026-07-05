@@ -1,0 +1,73 @@
+# cad-coworker
+
+CadQuery でパラメトリック設計した 3D モデルを、ブラウザ GUI からスライダー / 数値入力でリアルタイムに微修正できるツール。
+
+![cad-coworker screenshot](docs/images/cover.png)
+
+## なにをするツール？
+
+- 既存の CadQuery スクリプト（`WIDTH = 100.0  # 幅 [mm]` 形式でパラメータが定義された Python ファイル）を読み込む
+- スクリプトのパラメータをスライダー / 数値入力 UI に自動で展開
+- パラメータ変更 → 即時 3D プレビュー更新
+- 確定したパラメータで STL / STEP を保存
+
+## 技術スタック
+
+| レイヤ | 採用 |
+|--------|------|
+| バックエンド | FastAPI + WebSocket |
+| 実行層 | 常駐 Python ワーカー |
+| パラメータ抽出 | CadQuery CQGI |
+| UI メタデータ | スクリプトのコメント拡張（`@min @max @step @group`） |
+| 3D ビューア | three-cad-viewer |
+| プレビュー転送 | tessellated mesh 直送（STL は保存時のみ生成） |
+| 体感最適化 | trailing debounce / 2 段品質 / stale job 破棄 / mesh cache |
+
+## ドキュメント
+
+- 設計: [`docs/design.md`](docs/design.md)
+- 使い方: [`docs/usage.md`](docs/usage.md)（インストール / CLI / コメント拡張構文 / トラブルシュート / FAQ）
+- スキル: [`SKILL.md`](SKILL.md)（AI エージェント向け。設計 → cad-coworker で微調整 → STL 出力 / 上書き保存のワークフローと設計の注意点）
+
+## クイックスタート
+
+セットアップ後、以下で起動。
+
+```bash
+uv run cad-coworker --port 8765 --host 0.0.0.0
+```
+
+既存利用者向けに `cad-tweaker` コマンドも互換エイリアスとして残している。
+
+ブラウザで http://localhost:8765/ を開くと `examples/simple_box.py` が読み込まれる。`--scripts <dir>` で自分のスクリプトディレクトリを指定可能。
+
+詳しくは [`docs/usage.md`](docs/usage.md) 参照。
+
+## セットアップ（開発者向け）
+
+要件: Python 3.12+ / [uv](https://docs.astral.sh/uv/)
+
+ARM64 Linux など、`nlopt` の wheel が提供されていない環境では `cmake` / C/C++ compiler / SWIG が必要になる。
+
+```bash
+uv sync
+```
+
+確認:
+
+```bash
+uv run python -c "import cadquery as cq; print(cq.__version__)"
+```
+
+### CadQuery / nlopt の依存について
+
+- CadQuery / OCP / nlopt は、OS・CPU・Python バージョンごとの wheel 提供状況に影響を受けやすい。
+- `pyproject.toml` では uv 向けに `cadquery` を GitHub 版へ向け、`cadquery-ocp 7.9.x` と組み合わせている。
+- ARM64 Linux では新しい `nlopt` wheel が無いことがあるため、`nlopt==2.6.2` に固定し、uv の `no-build-isolation-package` でソースビルドできるようにしている。
+- `nlopt 2.6.2` は NumPy 2.x ABI では import に失敗するため、NumPy は `>=1.26,<2` に固定している。
+
+別環境で解決に失敗する場合は、`pyproject.toml` の `[tool.uv.sources]` / `[tool.uv]` を確認し、CadQuery と nlopt の対応バージョンを調整する。
+
+## ライセンス
+
+[MIT License](LICENSE)

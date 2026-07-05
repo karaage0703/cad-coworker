@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+dist/
+build/
+*.log
+.npm/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# CAD outputs
+*.stl
+*.step
+*.stp
+*.brep
+output/
+tmp/
+public/
+
+# Local config
+.env
+.env.local
+
+# cc-sdd / Kiro 関連（ローカル開発専用、リポジトリには含めない）
+.kiro/
+.claude/
+CLAUDE.md
