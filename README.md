@@ -37,11 +37,39 @@ CadQuery でパラメトリック設計した 3D モデルを、ブラウザ GUI
 uv run cad-coworker --port 8765 --host 0.0.0.0
 ```
 
-既存利用者向けに `cad-tweaker` コマンドも互換エイリアスとして残している。
-
 ブラウザで http://localhost:8765/ を開くと `examples/simple_box.py` が読み込まれる。`--scripts <dir>` で自分のスクリプトディレクトリを指定可能。
 
 詳しくは [`docs/usage.md`](docs/usage.md) 参照。
+
+## AI agent workspace の skill として使う
+
+Codex / Claude / xangi などの agent workspace で使う場合は、workspace の `skills/` にこのリポジトリを clone します。
+
+- Codex: `~/.codex/skills/` または repo の `.agents/skills/`
+- Claude Code: `~/.claude/skills/` または repo の `.claude/skills/`
+- xangi: workspace の `skills/`
+
+```bash
+cd /path/to/agent-skills
+git clone https://github.com/karaage0703/cad-coworker.git cad-coworker
+```
+
+clone 後、使っている agent の手順に従ってスキル一覧を再読み込みし、`cad-coworker` が見えることを確認します。
+その後は agent に CAD スクリプト作成、GUI 起動、STL/STEP 出力まで任せられます。
+
+```text
+cad-coworker スキルを使って、この workspace の cad-scripts にモデルを作って。cad-coworker を起動して、ブラウザで調整できるところまで確認して。
+```
+
+agent に任せる内容の目安:
+
+- `cad-scripts/` に CadQuery スクリプトを作る
+- パラメータを `WIDTH = 100.0  # 幅 [mm] @min=...` 形式で定義する
+- `uv sync` で依存関係をセットアップする
+- `cad-coworker --scripts <cad-scripts>` を起動する
+- `/api/health` と対象スクリプトのパラメータ取得を確認する
+- ローカルまたはリモート環境からブラウザで開ける URL を案内する
+- 必要に応じて STL / STEP を出力する
 
 ## セットアップ（開発者向け）
 
