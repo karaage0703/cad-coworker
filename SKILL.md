@@ -32,6 +32,38 @@ cd [WORKSPACE]/skills/cad-coworker && source .venv/bin/activate && \
   - すでに起動済みか確認: `curl -s http://localhost:8770/api/health`
   - viewer.js / index.html などフロントは静的配信なので、フロント変更だけならハードリロード（Ctrl+Shift+R）で反映。`server.py` を変えたらプロセス再起動が必要
 
+## AI agent workspace へのインストール
+
+Codex / Claude / xangi などの agent workspace に skill として追加する場合は、public repository を `skills/` に clone する。
+
+- Codex: `~/.codex/skills/` または repo の `.agents/skills/`
+- Claude Code: `~/.claude/skills/` または repo の `.claude/skills/`
+- xangi: workspace の `skills/`
+
+```bash
+cd [AGENT_SKILLS_DIR]
+git clone https://github.com/karaage0703/cad-coworker.git cad-coworker
+```
+
+clone 後、使っている agent の手順に従ってスキル一覧を再読み込みし、`cad-coworker` が使えることを確認する。
+
+ユーザー向け依頼例:
+
+```text
+cad-coworker スキルを使って、この workspace の cad-scripts にモデルを作って。cad-coworker を起動して、ブラウザで調整できるところまで確認して。
+```
+
+skill として実行するときは、次を最後まで行う:
+
+1. `[WORKSPACE]/cad-scripts/` の既存モデルと保存先を確認する。
+2. 必要なら `[WORKSPACE]/skills/cad-coworker` で `uv sync` を実行する。
+3. CadQuery スクリプトを `[WORKSPACE]/cad-scripts/<name>.py` に作る。
+4. GUI に出す値はトップレベルのリテラル代入とコメント拡張で定義する。
+5. `cad-coworker --scripts [WORKSPACE]/cad-scripts --host 0.0.0.0 --port 8770` を起動する。
+6. `/api/health` と対象スクリプトの params API を確認する。
+7. ローカルまたはリモート環境からブラウザで開ける URL を案内し、調整できる状態にする。
+8. 必要なら STL / STEP を出力し、生成ファイルのパスを報告する。
+
 ## ワークフロー
 
 ### Step 1: 要件確認
