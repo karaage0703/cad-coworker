@@ -31,11 +31,11 @@ log = logging.getLogger(__name__)
 FRONTEND_DIR = Path(__file__).parent / "frontend"
 DEFAULT_SCRIPTS_DIR = Path(__file__).resolve().parent.parent.parent / "examples"
 
-# `CAD_TWEAKER_SCRIPTS_DIR` 環境変数で上書き可（__main__ から CLI で渡す）
+# `CAD_COWORKER_SCRIPTS_DIR` 環境変数で上書き可（__main__ から CLI で渡す）
 SCRIPTS_DIR = Path(
-    os.environ.get("CAD_TWEAKER_SCRIPTS_DIR", str(DEFAULT_SCRIPTS_DIR))
+    os.environ.get("CAD_COWORKER_SCRIPTS_DIR", str(DEFAULT_SCRIPTS_DIR))
 ).resolve()
-DEV_MODE = os.environ.get("CAD_TWEAKER_DEV") == "1"
+DEV_MODE = os.environ.get("CAD_COWORKER_DEV") == "1"
 
 mesh_cache = MeshCache()
 worker = BuildWorker()

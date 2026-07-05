@@ -1,4 +1,4 @@
-"""Tests for cad_tweaker.exporter (T6.1)."""
+"""Tests for cad_coworker.exporter (T6.1)."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from cad_tweaker.exporter import build_and_export_stl, export_stl
+from cad_coworker.exporter import build_and_export_stl, export_stl
 
 EXAMPLES = Path(__file__).resolve().parent.parent / "examples"
 

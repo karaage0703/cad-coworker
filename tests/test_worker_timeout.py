@@ -1,10 +1,10 @@
-"""Tests for cad_tweaker.worker timeout handling (T3.4).
+"""Tests for cad_coworker.worker timeout handling (T3.4).
 
 ポイント:
 - 実際の CadQuery スクリプトが無限ループだとスレッドを停められず、pytest 全体が
   ハングしてしまう（OCC は中断不可、design.md 6.3 で「諦めて次のジョブを受ける」
   と明記されている）。
-- そこで `cad_tweaker.worker.build` を `time.sleep` に差し替えてタイムアウト機構を
+- そこで `cad_coworker.worker.build` を `time.sleep` に差し替えてタイムアウト機構を
   検証する。スレッドは数秒で勝手に終わるので pytest 終了が詰まらない。
 """
 
@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pytest
 
-from cad_tweaker.worker import (
+from cad_coworker.worker import (
     BuildError,
     BuildJob,
     BuildTimeout,
@@ -30,7 +30,7 @@ def slow_build(monkeypatch: pytest.MonkeyPatch) -> None:
     def _slow(*_args: object, **_kwargs: object) -> object:
         time.sleep(2.0)
         raise AssertionError("should have timed out before returning")
-    monkeypatch.setattr("cad_tweaker.worker.build", _slow)
+    monkeypatch.setattr("cad_coworker.worker.build", _slow)
 
 
 class TestWorkerTimeout:

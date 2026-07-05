@@ -1,4 +1,4 @@
-"""Tests for cad_tweaker.parser.parse_script (CQGI ラッパ)."""
+"""Tests for cad_coworker.parser.parse_script (CQGI ラッパ)."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from cad_tweaker.parser import parse_script
+from cad_coworker.parser import parse_script
 
 
 def _write(tmp_path: Path, source: str, name: str = "script.py") -> Path:
@@ -118,7 +118,7 @@ class TestParseScriptErrors:
         self, tmp_path: Path, caplog: pytest.LogCaptureFixture
     ) -> None:
         src = "W = 1.0  # @unknown_thing=42 @min=0 @max=2\n"
-        with caplog.at_level("WARNING", logger="cad_tweaker.parser"):
+        with caplog.at_level("WARNING", logger="cad_coworker.parser"):
             params, info = parse_script(_write(tmp_path, src))
         assert info.error is None
         # 未知ディレクティブも raw_directives には残す（前方互換）

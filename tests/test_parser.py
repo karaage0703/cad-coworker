@@ -1,8 +1,8 @@
-"""Tests for cad_tweaker.parser."""
+"""Tests for cad_coworker.parser."""
 
 from __future__ import annotations
 
-from cad_tweaker.parser import parse_directives
+from cad_coworker.parser import parse_directives
 
 
 class TestParseDirectives:

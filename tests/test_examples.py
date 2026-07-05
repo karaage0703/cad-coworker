@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from cad_tweaker.parser import parse_script
+from cad_coworker.parser import parse_script
 
 EXAMPLES_DIR = Path(__file__).resolve().parent.parent / "examples"
 

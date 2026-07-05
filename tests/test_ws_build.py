@@ -1,4 +1,4 @@
-"""Tests for cad_tweaker.server WebSocket /ws/build (T4.3)."""
+"""Tests for cad_coworker.server WebSocket /ws/build (T4.3)."""
 
 from __future__ import annotations
 
@@ -21,8 +21,8 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClie
         "result = cq.Workplane('XY').box(W, W, H)\n"
         "show_object(result)\n"
     )
-    monkeypatch.setenv("CAD_TWEAKER_SCRIPTS_DIR", str(scripts))
-    import cad_tweaker.server as srv
+    monkeypatch.setenv("CAD_COWORKER_SCRIPTS_DIR", str(scripts))
+    import cad_coworker.server as srv
     importlib.reload(srv)
     # TestClient with は lifespan を実行する → worker.start/stop が走る
     with TestClient(srv.app) as c:

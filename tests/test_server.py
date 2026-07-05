@@ -1,4 +1,4 @@
-"""Tests for cad_tweaker.server REST endpoints (T4.2)."""
+"""Tests for cad_coworker.server REST endpoints (T4.2)."""
 
 from __future__ import annotations
 
@@ -22,9 +22,9 @@ def client_with_scripts(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iter
         "HEIGHT = 5  # 個数 @min=1 @max=10\n"
     )
 
-    monkeypatch.setenv("CAD_TWEAKER_SCRIPTS_DIR", str(scripts))
+    monkeypatch.setenv("CAD_COWORKER_SCRIPTS_DIR", str(scripts))
     # 環境変数の変更を反映するため server モジュールを再ロード
-    import cad_tweaker.server as srv
+    import cad_coworker.server as srv
     importlib.reload(srv)
     yield TestClient(srv.app)
 
@@ -41,8 +41,8 @@ class TestListScripts:
     ) -> None:
         empty = tmp_path / "empty"
         empty.mkdir()
-        monkeypatch.setenv("CAD_TWEAKER_SCRIPTS_DIR", str(empty))
-        import cad_tweaker.server as srv
+        monkeypatch.setenv("CAD_COWORKER_SCRIPTS_DIR", str(empty))
+        import cad_coworker.server as srv
         importlib.reload(srv)
         with TestClient(srv.app) as c:
             assert c.get("/api/scripts").json() == []

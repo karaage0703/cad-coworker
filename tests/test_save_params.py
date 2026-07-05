@@ -1,10 +1,10 @@
-"""Tests for cad_tweaker.parser.update_script_params (上書き保存)."""
+"""Tests for cad_coworker.parser.update_script_params (上書き保存)."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
-from cad_tweaker.parser import update_script_params
+from cad_coworker.parser import update_script_params
 
 
 def _write(tmp_path: Path, source: str, name: str = "script.py") -> Path:

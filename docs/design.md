@@ -216,9 +216,9 @@ cad-coworker/
 │   ├── design.md              本ファイル（公開設計書）
 │   └── usage.md               使い方
 ├── src/
-│   └── cad_tweaker/
+│   └── cad_coworker/
 │       ├── __init__.py
-│       ├── __main__.py        `python -m cad_tweaker` エントリ
+│       ├── __main__.py        `python -m cad_coworker` エントリ
 │       ├── server.py          uvicorn 起動 / FastAPI app
 │       ├── api.py             REST + WebSocket
 │       ├── parser.py          CQGI + コメント拡張パーサ
