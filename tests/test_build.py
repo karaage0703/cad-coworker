@@ -1,4 +1,4 @@
-"""Tests for cad_tweaker.worker.build (T3.2)."""
+"""Tests for cad_coworker.worker.build (T3.2)."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from cad_tweaker.worker import BuildError, BuildJob, BuildWorker, build
+from cad_coworker.worker import BuildError, BuildJob, BuildWorker, build
 
 EXAMPLES_DIR = Path(__file__).resolve().parent.parent / "examples"
 

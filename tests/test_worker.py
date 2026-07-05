@@ -1,4 +1,4 @@
-"""Tests for cad_tweaker.worker (T3.1: skeleton + mock executor)."""
+"""Tests for cad_coworker.worker (T3.1: skeleton + mock executor)."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import asyncio
 
 import pytest
 
-from cad_tweaker.worker import BuildJob, BuildWorker
+from cad_coworker.worker import BuildJob, BuildWorker
 
 
 async def _drain_until(job: BuildJob, want_type: str, timeout: float = 1.0) -> dict:

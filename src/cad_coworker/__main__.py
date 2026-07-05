@@ -1,4 +1,4 @@
-"""Entry point for `cad-coworker` console script and `python -m cad_tweaker`."""
+"""Entry point for `cad-coworker` console script and `python -m cad_coworker`."""
 
 from __future__ import annotations
 
@@ -26,9 +26,9 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.scripts is not None:
-        os.environ["CAD_TWEAKER_SCRIPTS_DIR"] = str(args.scripts.resolve())
+        os.environ["CAD_COWORKER_SCRIPTS_DIR"] = str(args.scripts.resolve())
     if args.dev:
-        os.environ["CAD_TWEAKER_DEV"] = "1"
+        os.environ["CAD_COWORKER_DEV"] = "1"
 
     level = logging.DEBUG if args.dev else logging.INFO
     logging.basicConfig(
@@ -40,7 +40,7 @@ def main() -> None:
     import uvicorn
 
     uvicorn.run(
-        "cad_tweaker.server:app",
+        "cad_coworker.server:app",
         host=args.host,
         port=args.port,
         reload=args.reload,

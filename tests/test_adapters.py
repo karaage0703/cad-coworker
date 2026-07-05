@@ -1,12 +1,12 @@
-"""Tests for cad_tweaker.adapters (T3.3)."""
+"""Tests for cad_coworker.adapters (T3.3)."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
-from cad_tweaker.adapters import VIEWER_PROTOCOL_VERSION, mesh_to_three_cad_viewer
-from cad_tweaker.models import MeshData
-from cad_tweaker.worker import build
+from cad_coworker.adapters import VIEWER_PROTOCOL_VERSION, mesh_to_three_cad_viewer
+from cad_coworker.models import MeshData
+from cad_coworker.worker import build
 
 EXAMPLES_DIR = Path(__file__).resolve().parent.parent / "examples"
 

@@ -1,11 +1,11 @@
-"""Tests for cad_tweaker.cache (T4.1)."""
+"""Tests for cad_coworker.cache (T4.1)."""
 
 from __future__ import annotations
 
 import pytest
 
-from cad_tweaker.cache import MeshCache, make_key
-from cad_tweaker.models import MeshData
+from cad_coworker.cache import MeshCache, make_key
+from cad_coworker.models import MeshData
 
 
 def _mesh(tag: int = 0) -> MeshData:

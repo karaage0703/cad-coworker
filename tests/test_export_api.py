@@ -22,8 +22,8 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClie
         "result = cq.Workplane('XY').box(W, W, H)\n"
         "show_object(result)\n"
     )
-    monkeypatch.setenv("CAD_TWEAKER_SCRIPTS_DIR", str(scripts))
-    import cad_tweaker.server as srv
+    monkeypatch.setenv("CAD_COWORKER_SCRIPTS_DIR", str(scripts))
+    import cad_coworker.server as srv
     importlib.reload(srv)
     with TestClient(srv.app) as c:
         yield c
@@ -68,7 +68,7 @@ class TestExportApi:
 
     def test_expired_token_returns_404(self, client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
         # TTL を 0 にして即座に expire させる
-        import cad_tweaker.server as srv
+        import cad_coworker.server as srv
         monkeypatch.setattr(srv, "DOWNLOAD_TTL_SEC", 0.0)
         r = client.post(
             "/api/export",
