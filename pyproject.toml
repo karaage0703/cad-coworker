@@ -1,6 +1,6 @@
 [project]
 name = "cad-coworker"
-version = "0.1.2"
+version = "0.1.3"
 description = "Browser-based parametric CAD coworker for CadQuery scripts"
 readme = "README.md"
 requires-python = ">=3.12"

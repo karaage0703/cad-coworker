@@ -75,10 +75,28 @@ agent に任せる内容の目安:
 
 要件: Python 3.12+ / [uv](https://docs.astral.sh/uv/)
 
-ARM64 Linux など、`nlopt` の wheel が提供されていない環境では `cmake` / C/C++ compiler / SWIG が必要になる。
+`nlopt==2.6.2` をソースからビルドするため、C/C++ compiler / CMake / SWIG が必要になる。
+
+macOS:
 
 ```bash
-uv sync
+xcode-select --install  # 未導入の場合のみ
+brew install cmake swig
+./scripts/setup.sh
+```
+
+DGX Spark / Ubuntu (ARM64):
+
+```bash
+sudo apt-get update
+sudo apt-get install -y build-essential cmake swig
+./scripts/setup.sh
+```
+
+セットアップスクリプトはOSにかかわらず `uv sync` を実行し、CadQueryとnloptをimportできるところまで確認する。追加の `uv sync` オプションもそのまま渡せる。
+
+```bash
+./scripts/setup.sh --no-dev
 ```
 
 確認:
@@ -92,6 +110,7 @@ uv run python -c "import cadquery as cq; print(cq.__version__)"
 - CadQuery / OCP / nlopt は、OS・CPU・Python バージョンごとの wheel 提供状況に影響を受けやすい。
 - `pyproject.toml` では uv 向けに `cadquery` を GitHub 版へ向け、`cadquery-ocp 7.9.x` と組み合わせている。
 - ARM64 Linux では新しい `nlopt` wheel が無いことがあるため、`nlopt==2.6.2` に固定し、uv の `no-build-isolation-package` でソースビルドできるようにしている。
+- macOSのCMake 4では `nlopt 2.6.2` の古いCMake宣言が拒否されるため、`scripts/setup.sh` が `CMAKE_POLICY_VERSION_MINIMUM=3.5` を設定する。この設定はDGX Spark上のビルドにも適用できる。
 - `nlopt 2.6.2` は NumPy 2.x ABI では import に失敗するため、NumPy は `>=1.26,<2` に固定している。
 
 別環境で解決に失敗する場合は、`pyproject.toml` の `[tool.uv.sources]` / `[tool.uv]` を確認し、CadQuery と nlopt の対応バージョンを調整する。

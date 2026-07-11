@@ -6,14 +6,16 @@
 
 - Python 3.12+
 - [uv](https://docs.astral.sh/uv/)
-- ARM64 Linux など、`nlopt` の wheel が提供されていない環境では `cmake` / C/C++ compiler / SWIG
+- C/C++ compiler / CMake / SWIG（`nlopt==2.6.2` のビルドに使用）
 
 ```bash
 git clone https://github.com/karaage0703/cad-coworker.git
 cd cad-coworker
 
-uv sync
+./scripts/setup.sh
 ```
+
+macOSでは事前に `xcode-select --install`（未導入時のみ）と `brew install cmake swig`、DGX Spark / Ubuntuでは `sudo apt-get install -y build-essential cmake swig` を実行する。セットアップスクリプトはCMake 4との互換設定を適用し、最後にCadQueryとnloptのimportを確認する。
 
 詳細・トラブルシュートは [README.md](../README.md) の「セットアップ（開発者向け）」を参照。
 
@@ -103,6 +105,8 @@ step は値域の 1/100（int の場合は最低 1）で補填される。
 
 CadQuery / OCP / nlopt は、OS・CPU・Python バージョンごとの wheel 提供状況に影響を受けやすい。
 本リポジトリでは `pyproject.toml` の uv 設定で GitHub 版 CadQuery、`cadquery-ocp 7.9.x`、`nlopt==2.6.2`、NumPy `>=1.26,<2` を組み合わせている。
+
+直接 `uv sync` を実行せず、まず `./scripts/setup.sh` を使う。macOSのCMake 4で `Compatibility with CMake < 3.5 has been removed` と表示される場合に必要な互換設定をスクリプトが適用する。DGX Sparkでも同じスクリプトを使用できる。
 
 別環境で失敗する場合は次を確認する。
 
