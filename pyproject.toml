@@ -14,7 +14,8 @@ dependencies = [
     "cadquery-ocp>=7.9.3.1",
     "numpy>=1.26,<2",
     "setuptools",
-    "nlopt==2.6.2",
+    "nlopt==2.6.2; sys_platform != 'win32'",
+    "nlopt>=2.9; sys_platform == 'win32'",
     "ezdxf>=1.3.0",
     "multimethod>=1.11",
     "typing_extensions",
@@ -29,7 +30,11 @@ dependencies = [
 cadquery = { git = "https://github.com/CadQuery/cadquery.git" }
 
 [tool.uv]
-override-dependencies = ["nlopt==2.6.2", "numpy>=1.26,<2"]
+override-dependencies = [
+    "nlopt==2.6.2; sys_platform != 'win32'",
+    "nlopt>=2.9; sys_platform == 'win32'",
+    "numpy>=1.26,<2",
+]
 no-build-isolation-package = ["nlopt"]
 
 [project.scripts]
