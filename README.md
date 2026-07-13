@@ -99,7 +99,7 @@ Windows:
 uv sync --python 3.12
 ```
 
-Windows では `nlopt>=2.9` の wheel をそのまま使うため、C/C++ compiler / CMake / SWIG は不要。`run.bat` をダブルクリック（またはコマンドラインで実行）すると、初回の `uv sync` からサーバー起動・ブラウザ表示までまとめて行える。`cadquery-ocp` の wheel は Python 3.12/3.13 のみ提供のため、uv がより新しい Python を選んでしまう場合は `uv python pin 3.12` を実行する。
+Windows では `nlopt>=2.9` の wheel をそのまま使うため、C/C++ compiler / CMake / SWIG は不要。`run.bat` をダブルクリック（またはコマンドラインで実行）すると、毎回 `uv sync --python 3.12` で環境を整合させ、サーバーの `/api/health` 応答後にブラウザを開く。`--host` / `--port` / `--scripts` などの引数もそのまま渡せる。
 
 セットアップスクリプトはOSにかかわらず `uv sync` を実行し、CadQueryとnloptをimportできるところまで確認する。追加の `uv sync` オプションもそのまま渡せる。
 

@@ -27,6 +27,13 @@ uv run cad-coworker --port 8765 --host 0.0.0.0
 
 ブラウザで http://localhost:8765/ を開く。
 
+Windowsでは `run.bat` を使用できる。Python 3.12で環境を同期し、サーバーのヘルスチェック成功後に設定したhost/portのブラウザを開く。
+
+```powershell
+run.bat --host 0.0.0.0 --port 8765
+run.bat --scripts "C:\CAD Models"
+```
+
 - 上部の `select` で `simple_box` を選ぶ
 - 左ペインのスライダーを動かすと右ペインの 3D モデルが追従
 - 右上の `STL保存` ボタンで現在のパラメータの STL をダウンロード
@@ -40,6 +47,7 @@ CLI オプション:
 | `--scripts` | リポジトリ同梱の `examples/` | スクリプトを置くディレクトリ |
 | `--reload` | off | uvicorn の auto reload（開発用） |
 | `--dev` | off | DEBUG ログ + WS エラーに traceback 同梱 |
+| `--open-browser` | off | `/api/health` 応答後にブラウザを開く（`run.bat` が使用） |
 
 ## 自分のスクリプトを置く
 
