@@ -93,6 +93,14 @@ sudo apt-get install -y build-essential cmake swig
 ./scripts/setup.sh
 ```
 
+Windows:
+
+```powershell
+uv sync --python 3.12
+```
+
+Windows では `nlopt>=2.9` の wheel をそのまま使うため、C/C++ compiler / CMake / SWIG は不要。`run.bat` をダブルクリック（またはコマンドラインで実行）すると、初回の `uv sync` からサーバー起動・ブラウザ表示までまとめて行える。`cadquery-ocp` の wheel は Python 3.12/3.13 のみ提供のため、uv がより新しい Python を選んでしまう場合は `uv python pin 3.12` を実行する。
+
 セットアップスクリプトはOSにかかわらず `uv sync` を実行し、CadQueryとnloptをimportできるところまで確認する。追加の `uv sync` オプションもそのまま渡せる。
 
 ```bash
@@ -110,6 +118,7 @@ uv run python -c "import cadquery as cq; print(cq.__version__)"
 - CadQuery / OCP / nlopt は、OS・CPU・Python バージョンごとの wheel 提供状況に影響を受けやすい。
 - `pyproject.toml` では uv 向けに `cadquery` を GitHub 版へ向け、`cadquery-ocp 7.9.x` と組み合わせている。
 - ARM64 Linux では新しい `nlopt` wheel が無いことがあるため、`nlopt==2.6.2` に固定し、uv の `no-build-isolation-package` でソースビルドできるようにしている。
+- 逆に Windows では `nlopt 2.6.2` の wheel が古い Python（3.8 以前）向けしか無く import に失敗するため、プラットフォームマーカーで Windows のみ `nlopt>=2.9` を使う。
 - macOSのCMake 4では `nlopt 2.6.2` の古いCMake宣言が拒否されるため、`scripts/setup.sh` が `CMAKE_POLICY_VERSION_MINIMUM=3.5` を設定する。この設定はDGX Spark上のビルドにも適用できる。
 - `nlopt 2.6.2` は NumPy 2.x ABI では import に失敗するため、NumPy は `>=1.26,<2` に固定している。
 
